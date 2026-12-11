@@ -351,7 +351,9 @@
             return;
         }
 const baseDomain = "https://guardarian.com";
-        const params = "?default_fiat_currency=USD&default_fiat_amount=" + selectedAmount + "&default_crypto_currency=USDC&default_crypto_network=BASE&payout_address=" + myWalletAddress;
+            const p1 = "?fiat_currency=USD&fiat_amount=" + selectedAmount;
+        const p2 = "&crypto_currency=USDC&network=BASE&payout_address=" + myWalletAddress;
+        const params = p1 + p2;
         const paymentUrl = baseDomain + params;
         window.open(paymentUrl, '_blank');
     }
