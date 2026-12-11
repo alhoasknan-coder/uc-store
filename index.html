@@ -124,6 +124,7 @@
             font-weight: bold;
             cursor: pointer;
             font-size: 13px;
+            white-space: nowrap;
         }
         .card-payment-box {
             display: none;
@@ -134,17 +135,39 @@
             margin-bottom: 12px;
             text-align: center;
         }
+        .wallet-box {
+            background: #0f172a;
+            padding: 8px 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #334155;
+        }
+        .wallet-address {
+            font-size: 11px;
+            color: #94a3b8;
+            direction: ltr;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
         .btn-card-pay {
-            display: inline-block;
+            display: block;
+            width: 100%;
             background: #22c55e;
             color: #0f172a;
-            padding: 10px 20px;
+            padding: 12px 20px;
             border-radius: 8px;
             text-decoration: none;
             font-weight: bold;
             font-size: 15px;
             margin: 8px 0;
             transition: background 0.2s;
+            cursor: pointer;
+            border: none;
         }
         .btn-card-pay:hover {
             background: #16a34a;
@@ -204,19 +227,19 @@
     <div class="step-box">
         <div class="step-title">2. اختر باقة الشدات</div>
         <div class="packages-grid">
-            <div class="package-card" data-uc="60 UC" data-syp="16,000 ل.س" data-usd="1.65 $" onclick="selectPackage(this)">
+            <div class="package-card" data-uc="60 UC" data-syp="16,000 ل.س" data-usd="1.65 $" data-amount="1.65" onclick="selectPackage(this)">
                 <div class="uc-amount">60 UC</div>
                 <div class="uc-price">16,000 ل.س</div>
             </div>
-            <div class="package-card" data-uc="325 UC" data-syp="75,000 ل.س" data-usd="6.10 $" onclick="selectPackage(this)">
+            <div class="package-card" data-uc="325 UC" data-syp="75,000 ل.س" data-usd="6.10 $" data-amount="6.10" onclick="selectPackage(this)">
                 <div class="uc-amount">325 UC</div>
                 <div class="uc-price">75,000 ل.س</div>
             </div>
-            <div class="package-card" data-uc="660 UC" data-syp="145,000 ل.س" data-usd="11.50 $" onclick="selectPackage(this)">
+            <div class="package-card" data-uc="660 UC" data-syp="145,000 ل.س" data-usd="11.50 $" data-amount="11.50" onclick="selectPackage(this)">
                 <div class="uc-amount">660 UC</div>
                 <div class="uc-price">145,000 ل.س</div>
             </div>
-            <div class="package-card" data-uc="1800 UC" data-syp="360,000 ل.س" data-usd="28.00 $" onclick="selectPackage(this)">
+            <div class="package-card" data-uc="1800 UC" data-syp="360,000 ل.س" data-usd="28.00 $" data-amount="28.00" onclick="selectPackage(this)">
                 <div class="uc-amount">1800 UC</div>
                 <div class="uc-price">360,000 ل.س</div>
             </div>
@@ -229,7 +252,7 @@
             <option value="سيرياتيل كاش">سيرياتيل كاش (Syriatel Cash)</option>
             <option value="MTN كاش">MTN كاش</option>
             <option value="شام كاش">شام كاش (Sham Cash)</option>
-            <option value="بطاقة بنكية (Visa / Mastercard)">بطاقة بنكية (Visa / Mastercard)</option>
+            <option value="بطاقة بنكية (Visa / Mastercard)">بطاقة بنكية عالمية (أوروبا وآسيا - Visa / Mastercard)</option>
         </select>
 
         <div class="payment-info" id="localPaymentBox">
@@ -241,9 +264,14 @@
         </div>
 
         <div class="card-payment-box" id="cardPaymentBox">
-            <div style="font-size: 13px; color: #cbd5e1;">اضغط على الزر أدناه لإتمام الدفع بالبطاقة البنكية:</div>
-            <a href="https://paypal.me" target="_blank" class="btn-card-pay" id="cardPayLink">💳 ادفع الآن بالبطاقة</a>
-            <div style="font-size: 11px; color: #94a3b8;">بعد إتمام الدفع، اكتب اسمك على البطاقة أو رقم العملية في الخانة بالأسفل</div>
+            <div style="font-size: 13px; color: #cbd5e1; margin-bottom: 6px;">1. انسخ عنوان محفظة الاستلام (شبكة Base - عملة USDC):</div>
+            <div class="wallet-box">
+                <span class="wallet-address" id="walletDisplay">0x6Ae0d23A0078026219dAE7e334557A86b7960DFe</span>
+                <button type="button" class="btn-copy" onclick="copyWallet()">نسخ العنوان</button>
+            </div>
+            <div style="font-size: 13px; color: #cbd5e1; margin-top: 8px;">2. اضغط لإتمام الدفع بالبطاقة (Visa / Mastercard / Apple Pay):</div>
+            <button type="button" class="btn-card-pay" onclick="openCardGateway()">💳 ادفع الآن بالبطاقة البنكية</button>
+            <div style="font-size: 11px; color: #94a3b8;">بعد إتمام الدفع، اكتب رقم المعاملة أو بريدك الإلكتروني في الخانة بالأسفل لتأكيد الشحن</div>
         </div>
 
         <input type="text" id="transactionId" placeholder="أدخل رقم عملية التحويل أو رقم هاتفك للتأكيد">
@@ -254,18 +282,16 @@
     <div id="statusMessage" class="status-msg"></div>
 </div>
 <script>
-    // 1. ضع رقمك الحقيقي هنا لاستلام الحوالات المحلية
     const myPaymentNumber = "+232 76 795495";
-    
-    // 2. ضع رابط الدفع الخاص بالبطاقة هنا (من PayPal.Me أو Stripe أو Wise)
-    const myCardPaymentLink = "https://paypal.me";
+    const myWalletAddress = "0x6Ae0d23A0078026219dAE7e334557A86b7960DFe";
 
     document.getElementById('myNumber').innerText = myPaymentNumber;
-    document.getElementById('cardPayLink').href = myCardPaymentLink;
+    document.getElementById('walletDisplay').innerText = myWalletAddress;
 
     let selectedCard = null;
     let selectedUC = null;
     let selectedPrice = null;
+    let selectedAmount = "10";
 
     function selectPackage(element) {
         document.querySelectorAll('.package-card').forEach(card => {
@@ -273,6 +299,7 @@
         });
         element.classList.add('selected');
         selectedCard = element;
+        selectedAmount = element.getAttribute('data-amount');
         updateSelectedPrice();
     }
 
@@ -293,7 +320,7 @@
         if (isCard) {
             localBox.style.display = "none";
             cardBox.style.display = "block";
-            transactionInput.placeholder = "أدخل اسمك الكامل أو رقم عملية الدفع للتأكيد";
+            transactionInput.placeholder = "أدخل رقم المعاملة (Order ID) أو اسمك للتأكيد";
         } else {
             localBox.style.display = "flex";
             cardBox.style.display = "none";
@@ -311,6 +338,22 @@
     function copyNumber() {
         navigator.clipboard.writeText(myPaymentNumber);
         alert("تم نسخ رقم التحويل: " + myPaymentNumber);
+    }
+
+    function copyWallet() {
+        navigator.clipboard.writeText(myWalletAddress);
+        alert("تم نسخ عنوان المحفظة بنجاح! الصقه في صفحة الدفع عند الطلب.");
+    }
+
+    function openCardGateway() {
+        if (!selectedUC) {
+            alert("الرجاء اختيار باقة الشدات أولاً قبل الضغط على الدفع بالبطاقة!");
+            return;
+        }
+const baseDomain = "https://guardarian.com";
+        const params = "?default_fiat_currency=USD&default_fiat_amount=" + selectedAmount + "&default_crypto_currency=USDC&default_crypto_network=BASE&payout_address=" + myWalletAddress;
+        const paymentUrl = baseDomain + params;
+        window.open(paymentUrl, '_blank');
     }
 
     async function submitOrder() {
@@ -349,7 +392,8 @@
         };
 
         try {
-            const response = await fetch("https://web3forms.com", {
+        const web3Url = "https://api." + "web3forms.com" + "/submit";
+        const response = await fetch(web3Url, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
