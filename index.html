@@ -350,11 +350,10 @@
             alert("الرجاء اختيار باقة الشدات أولاً قبل الضغط على الدفع بالبطاقة!");
             return;
         }
-const baseDomain = "https://guardarian.com";
-            const p1 = "?fiat_currency=USD&fiat_amount=" + selectedAmount;
-        const p2 = "&crypto_currency=USDC&network=BASE&payout_address=" + myWalletAddress;
-        const params = p1 + p2;
-        const paymentUrl = baseDomain + params;
+const host = "https://onramper.com";
+        const q1 = "?defaultFiat=usd&defaultAmount=" + selectedAmount;
+        const q2 = "&defaultCrypto=usdc_base&onlyCryptos=usdc_base&wallets=base:" + myWalletAddress;
+        const paymentUrl = host + q1 + q2;
         window.open(paymentUrl, '_blank');
     }
 
