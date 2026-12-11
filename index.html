@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجر شحن شدات ببجي | UC Store</title>
+    <title>متجر كنان لشحن شدات ببجي | UC Store</title>
     <style>
         * {
             box-sizing: border-box;
@@ -14,7 +14,7 @@
         body {
             background-color: #0f172a;
             color: #f8fafc;
-            padding: 20px;
+            padding: 15px;
             display: flex;
             justify-content: center;
         }
@@ -28,7 +28,7 @@
         }
         .header {
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             border-bottom: 1px solid #334155;
             padding-bottom: 15px;
         }
@@ -45,7 +45,7 @@
             background: #0f172a;
             padding: 15px;
             border-radius: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             border: 1px solid #334155;
         }
         .step-title {
@@ -54,33 +54,30 @@
             margin-bottom: 12px;
             color: #38bdf8;
         }
-        .input-group {
-            display: flex;
-            gap: 10px;
-        }
-        input[type="text"] {
-            flex: 1;
+        input[type="text"], select {
+            width: 100%;
             padding: 12px;
             border-radius: 8px;
             border: 1px solid #475569;
             background: #1e293b;
             color: white;
-            font-size: 16px;
+            font-size: 15px;
             outline: none;
+            margin-bottom: 10px;
         }
-        input[type="text"]:focus {
+        input[type="text"]:focus, select:focus {
             border-color: #f59e0b;
         }
         .packages-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            gap: 10px;
         }
         .package-card {
             background: #1e293b;
             border: 2px solid #334155;
             border-radius: 10px;
-            padding: 15px;
+            padding: 12px;
             text-align: center;
             cursor: pointer;
             transition: all 0.2s;
@@ -96,11 +93,37 @@
             font-size: 18px;
             font-weight: bold;
             color: #fbbf24;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
         .uc-price {
-            font-size: 14px;
+            font-size: 13px;
             color: #cbd5e1;
+        }
+        .payment-info {
+            background: #1e293b;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px dashed #f59e0b;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .payment-number {
+            font-size: 16px;
+            font-weight: bold;
+            color: #fbbf24;
+            direction: ltr;
+        }
+        .btn-copy {
+            background: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
         }
         .btn-submit {
             width: 100%;
@@ -117,69 +140,122 @@
         .btn-submit:hover {
             background: #d97706;
         }
+        .btn-submit:disabled {
+            background: #64748b;
+            cursor: not-allowed;
+        }
+        .status-msg {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        .status-success {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            border: 1px solid #22c55e;
+        }
+        .status-error {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid #ef4444;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
     <div class="header">
-        <h1>متجر شحن شدات ببجي</h1>
+        <h1>متجر كنان لشحن شدات ببجي</h1>
         <p>شحن فوري وآمن عن طريق الـ ID</p>
     </div>
 
     <!-- الخطوة 1: إدخال الـ ID -->
     <div class="step-box">
         <div class="step-title">1. أدخل معرف اللاعب (Player ID)</div>
-        <div class="input-group">
-            <input type="text" id="playerId" placeholder="مثال: 5123456789">
-        </div>
+        <input type="text" id="playerId" placeholder="مثال: 5123456789">
     </div>
 
     <!-- الخطوة 2: اختيار الباقة -->
     <div class="step-box">
         <div class="step-title">2. اختر باقة الشدات</div>
-        <div class="packages-grid" id="packagesGrid">
-            <div class="package-card" onclick="selectPackage(this, '60 UC', '1$')">
+        <div class="packages-grid">
+            <div class="package-card" onclick="selectPackage(this, '60 UC', '16,000 ل.س')">
                 <div class="uc-amount">60 UC</div>
-                <div class="uc-price">1.00 $</div>
+                <div class="uc-price">16,000 ل.س</div>
             </div>
-            <div class="package-card" onclick="selectPackage(this, '325 UC', '5$')">
+            <div class="package-card" onclick="selectPackage(this, '325 UC', '75,000 ل.س')">
                 <div class="uc-amount">325 UC</div>
-                <div class="uc-price">5.00 $</div>
+                <div class="uc-price">75,000 ل.س</div>
             </div>
-            <div class="package-card" onclick="selectPackage(this, '660 UC', '10$')">
+            <div class="package-card" onclick="selectPackage(this, '660 UC', '145,000 ل.س')">
                 <div class="uc-amount">660 UC</div>
-                <div class="uc-price">10.00 $</div>
+                <div class="uc-price">145,000 ل.س</div>
             </div>
-            <div class="package-card" onclick="selectPackage(this, '1800 UC', '25$')">
+            <div class="package-card" onclick="selectPackage(this, '1800 UC', '360,000 ل.س')">
                 <div class="uc-amount">1800 UC</div>
-                <div class="uc-price">25.00 $</div>
+                <div class="uc-price">360,000 ل.س</div>
             </div>
         </div>
     </div>
 
-    <!-- الخطوة 3: زر الطلب -->
-    <button class="btn-submit" onclick="submitOrder()">إتمام الطلب الآن</button>
+    <!-- الخطوة 3: الدفع وتأكيد التحويل -->
+    <div class="step-box">
+        <div class="step-title">3. الدفع وتأكيد الحوالة</div>
+        <select id="paymentMethod">
+            <option value="سيرياتيل كاش">سيرياتيل كاش (Syriatel Cash)</option>
+            <option value="MTN كاش">MTN كاش</option>
+            <option value="شام كاش">شام كاش (Sham Cash)</option>
+        </select>
+
+        <div class="payment-info">
+            <div>
+                <div style="font-size: 12px; color: #94a3b8;">حوّل المبلغ إلى الرقم التالي:</div>
+                <div class="payment-number" id="myNumber">09XXXXXXXX</div>
+            </div>
+            <button type="button" class="btn-copy" onclick="copyNumber()">نسخ الرقم</button>
+        </div>
+
+        <input type="text" id="transactionId" placeholder="أدخل رقم عملية التحويل أو رقم هاتفك للتأكيد">
+    </div>
+
+    <!-- زر الإرسال -->
+    <button class="btn-submit" id="submitBtn" onclick="submitOrder()">تأكيد وإرسال الطلب</button>
+
+    <div id="statusMessage" class="status-msg"></div>
 </div>
 
 <script>
+    // ضع رقمك الحقيقي هنا لاستلام الحوالات
+    const myPaymentNumber = "09XXXXXXXX";
+    document.getElementById('myNumber').innerText = myPaymentNumber;
+
     let selectedUC = null;
     let selectedPrice = null;
 
     function selectPackage(element, uc, price) {
-        // إزالة التحديد عن الكل
         document.querySelectorAll('.package-card').forEach(card => {
             card.classList.remove('selected');
         });
-        // تحديد الباقة المختارة
         element.classList.add('selected');
         selectedUC = uc;
         selectedPrice = price;
     }
 
-    function submitOrder() {
+    function copyNumber() {
+        navigator.clipboard.writeText(myPaymentNumber);
+        alert("تم نسخ رقم التحويل: " + myPaymentNumber);
+    }
+
+    async function submitOrder() {
         const playerId = document.getElementById('playerId').value.trim();
-        
+        const paymentMethod = document.getElementById('paymentMethod').value;
+        const transactionId = document.getElementById('transactionId').value.trim();
+        const submitBtn = document.getElementById('submitBtn');
+        const statusMsg = document.getElementById('statusMessage');
+
         if (!playerId) {
             alert('الرجاء إدخال معرف اللاعب (ID) أولاً!');
             return;
@@ -188,10 +264,46 @@
             alert('الرجاء اختيار باقة الشدات!');
             return;
         }
+        if (!transactionId) {
+            alert('الرجاء إدخال رقم عملية التحويل أو رقم هاتفك للتأكيد!');
+            return;
+        }
 
-        alert(`تم تجهيز طلبك:\nالـ ID: ${playerId}\nالباقة: ${selectedUC}\nالسعر: ${selectedPrice}`);
-    }
-</script>
+        submitBtn.disabled = true;
+        submitBtn.innerText = "جاري إرسال الطلب...";
+        statusMsg.style.display = "none";
 
-</body>
-</html>
+        const formData = {
+            access_key: "a4924645-f59d-4f70-85ca-b09ec4708b1b",
+            subject: `طلب شحن جديد: ${selectedUC} - للاعب ${playerId}`,
+            from_name: "متجر كنان للشحن",
+            "معرف اللاعب (ID)": playerId,
+            "الباقة المطلوبة": selectedUC,
+            "السعر": selectedPrice,
+            "طريقة الدفع": paymentMethod,
+            "رقم عملية التحويل / الهاتف": transactionId
+        };
+
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                statusMsg.className = "status-msg status-success";
+                statusMsg.innerText = "✅ تم استلام طلبك بنجاح! سيتم التحقق من الحوالة وشحن الشدات لحسابك خلال دقائق.";
+                statusMsg.style.display = "block";
+                document.getElementById('playerId').value = "";
+                document.getElementById('transactionId').value = "";
+            } else {
+                throw new Error("فشل الإرسال");
+            }
+        } catch (error) {
+            statusMsg.className = "status-msg
