@@ -352,7 +352,7 @@
         }
 const host = "https://buy.onramper.com";
         const q1 = "?defaultFiat=usd&defaultAmount=" + selectedAmount;
-        const q2 = "&defaultCrypto=usdc_base&onlyCryptos=usdc_base&wallets=base:" + myWalletAddress;
+        const q2 = "&defaultCrypto=usdc_base&onlyCryptos=usdc_base";
         const paymentUrl = host + q1 + q2;
         window.open(paymentUrl, '_blank');
     }
